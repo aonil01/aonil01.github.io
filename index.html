@@ -9,6 +9,9 @@
     article { border-top: 1px solid #ddd; padding: 1rem 0; }
     small { color: #555; }
   </style>
+  figure { margin: 0.75rem 0; }
+  img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+  figcaption { font-size: 0.9rem; color: #555; margin-top: 0.25rem; }
 </head>
 <body>
   <h1>Aonil Sarkoon</h1>
@@ -19,6 +22,8 @@
     <h3>ASUS TUF Laptop No-POST Triage <small>(fault isolation)</small></h3>
     <p><strong>Question:</strong> Where does startup stall when lights turn on, fans stay at 0 RPM, and the heatsink stays cold?</p>
     <p><strong>Eliminated:</strong> Memory training and idle fan curves (unchanged after 24 h).</p>
+    <figure><img src="assets/before-disassembly.jpg" alt="Close-up of motherboard"><figcaption>Close-up of motherboard.</figcaption></figure>
+
     <p><strong>Next gate:</strong> Ohms and DC volts on <code>PL...</code> coils before touching BIOS or hot air.</p>
   </article>
 
