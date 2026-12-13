@@ -3,79 +3,211 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aonil Sarkoon — Projects</title>
+  <title>Your Name — Engineering Portfolio</title>
   <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #181c20;
+      --muted: #5a6472;
+      --border: #dfe3ea;
+      --accent: #1d63b8;
+      --accent-soft: #eaf2fc;
+      --amber-bg: #fff5e5;
+      --amber-fg: #9a5200;
+      --green-bg: #e7f6ee;
+      --green-fg: #146c3e;
+      --shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #0f1216;
+      --surface: #171c22;
+      --text: #e7ecf2;
+      --muted: #9aa4b2;
+      --border: #28303b;
+      --accent: #5aa2ff;
+      --accent-soft: #1a283b;
+      --amber-bg: #2e2111;
+      --amber-fg: #f6b256;
+      --green-bg: #122b20;
+      --green-fg: #5cd394;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #222;
-      background: #fff;
-      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.62;
     }
 
-    /* Two-column layout: sticky TOC on left, scrolling content on right */
     .layout {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 2rem 1.25rem;
+      padding: 2.25rem 1.25rem 4rem;
       display: grid;
-      grid-template-columns: 240px minmax(0, 1fr);
-      gap: 2.5rem;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 2.25rem;
       align-items: start;
     }
 
+    /* Stationary left sidebar */
     .toc {
       position: sticky;
       top: 1.5rem;
-      border: 1px solid #ddd;
-      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
       overflow: hidden;
-      font-size: 0.92rem;
+    }
+    .toc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 0.15rem 0.45rem;
+      font-size: 0.75rem;
+      cursor: pointer;
     }
     .toc a {
       display: block;
-      padding: 0.55rem 0.85rem;
-      color: #333;
+      padding: 0.55rem 0.9rem;
+      color: var(--text);
       text-decoration: none;
-      border-bottom: 1px solid #eee;
+      font-size: 0.9rem;
+      border-left: 3px solid transparent;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
     }
     .toc a:last-child { border-bottom: none; }
-    .toc a:hover { background: #f5f7fa; }
-    .toc a.active { background: #2c6fbb; color: #fff; font-weight: 600; }
-    .toc a.sub { padding-left: 1.6rem; font-size: 0.86rem; }
+    .toc a:hover { background: var(--accent-soft); }
+    .toc a.active {
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .toc a.sub {
+      padding-left: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .toc a.sub.active { color: var(--accent); }
 
-    main h1 { margin: 0 0 0.25rem; font-size: 2rem; }
-    .meta { color: #555; margin: 0 0 2rem; }
-    .meta a { color: #2c6fbb; text-decoration: none; }
-    section { padding-top: 0.5rem; margin-bottom: 2.5rem; }
-    h2 { border-bottom: 1px solid #e5e5e5; padding-bottom: 0.35rem; margin-top: 2rem; }
-    h3 { margin-top: 1.5rem; }
+    /* Header */
+    header { margin-bottom: 2rem; }
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 2.05rem;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .meta a:hover { text-decoration: underline; }
 
-    figure { margin: 1rem 0; }
+    /* Sections & project cards */
+    section { margin-bottom: 2.5rem; }
+    h2 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 0.9rem;
+    }
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 1.5rem;
+    }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    h3 { margin: 0; font-size: 1.2rem; }
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .badge.wip { background: var(--amber-bg); color: var(--amber-fg); }
+    .badge.done { background: var(--green-bg); color: var(--green-fg); }
+
+    article p { margin: 0.5rem 0; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.9rem;
+    }
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.5rem;
+      border-radius: 5px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    figure { margin: 1rem 0 0.25rem; }
     img {
-      max-width: min(100%, 520px);
-      max-height: 360px;
+      max-width: min(100%, 460px);
+      max-height: 320px;
       width: auto;
       height: auto;
       display: block;
-      border: 1px solid #e5e5e5;
-      border-radius: 6px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
     }
-    figcaption { font-size: 0.88rem; color: #555; margin-top: 0.35rem; }
-
-    pre {
-      background: #f6f8fa;
-      border: 1px solid #e1e4e8;
-      border-radius: 6px;
-      padding: 0.85rem 1rem;
-      overflow-x: auto;
-      font-size: 0.88rem;
+    figcaption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
     }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
-    /* Stack on narrow screens so the sidebar doesn't crush the text */
     @media (max-width: 760px) {
       .layout { grid-template-columns: 1fr; gap: 1.25rem; }
       .toc { position: static; }
@@ -85,6 +217,10 @@
 <body>
   <div class="layout">
     <nav class="toc" aria-label="Contents">
+      <div class="toc-head">
+        <span>Contents</span>
+        <button class="theme-btn" id="themeBtn" type="button">Dark</button>
+      </div>
       <a href="#in-progress" class="active">In Progress</a>
       <a href="#laptop-triage" class="sub">ASUS TUF No-POST Triage</a>
       <a href="#completed">Completed Projects</a>
@@ -93,26 +229,38 @@
     </nav>
 
     <main>
-      <h1>Your Name</h1>
-      <p class="meta">
-        Mechatronics Systems Engineering ·
-        <a href="mailto:you@example.com">Email</a> ·
-        <a href="https://github.com">GitHub</a>
-      </p>
+      <header>
+        <h1>Your Name</h1>
+        <p class="meta">
+          Mechatronics Systems Engineering ·
+          <a href="mailto:you@example.com">Email</a> ·
+          <a href="https://github.com">GitHub</a> ·
+          <a href="#">LinkedIn</a>
+        </p>
+      </header>
 
       <section id="in-progress">
         <h2>In Progress</h2>
 
         <article id="laptop-triage">
-          <h3>ASUS TUF Laptop No-POST Triage</h3>
+          <div class="card-top">
+            <h3>ASUS TUF Laptop No-POST Triage</h3>
+            <span class="badge wip">STAGE · FAULT ISOLATION</span>
+          </div>
           <p><strong>Question:</strong> Where does startup stall when lights turn on, fans stay at 0 RPM, and the heatsink stays cold?</p>
-          <p><strong>Eliminated:</strong> Slow memory training and idle fan curves (state unchanged after 24 hours powered on).</p>
-          <p><strong>Next gate:</strong> Ohms and DC volts on <code>PL...</code> coils before touching BIOS or hot air.</p>
+          <p><strong>Eliminated:</strong> Slow memory training and idle fan curves (unchanged after 24 h powered on).</p>
+          <p><strong>Next gate:</strong> Measure ohms and DC volts on <code>PL...</code> coils before touching BIOS or hot air.</p>
 
           <figure>
             <img src="assets/before-disassembly .jpg" alt="Close-up of the eDP connector area on the motherboard">
             <figcaption>eDP connector area inspected prior to coil resistance checks.</figcaption>
           </figure>
+
+          <div class="tags">
+            <span class="tag">Power Sequencing</span>
+            <span class="tag">Hardware Triage</span>
+            <span class="tag">Boardview</span>
+          </div>
         </article>
       </section>
 
@@ -120,23 +268,45 @@
         <h2>Completed Projects</h2>
 
         <article id="project-1">
-          <h3>School Project 1</h3>
+          <div class="card-top">
+            <h3>School Project 1</h3>
+            <span class="badge done">COMPLETED</span>
+          </div>
           <p><strong>Role:</strong> Team project — my part: specific subsystem or analysis.</p>
           <p><strong>Problem:</strong> One sentence on the goal and main constraint.</p>
           <p><strong>Result:</strong> Measured value vs. target requirement, plus one design change that mattered.</p>
+          <div class="tags">
+            <span class="tag">SolidWorks</span>
+            <span class="tag">Testing</span>
+          </div>
         </article>
 
         <article id="project-2">
-          <h3>School Project 2</h3>
-          <p><strong>Role:</strong> Solo or team — my part: specific deliverable.</p>
+          <div class="card-top">
+            <h3>School Project 2</h3>
+            <span class="badge done">COMPLETED</span>
+          </div>
+          <p><strong>Role:</strong> Solo — my part: full build and verification.</p>
           <p><strong>Problem:</strong> One sentence on what it had to do.</p>
           <p><strong>Result:</strong> Key test outcome or plot takeaway.</p>
+          <div class="tags">
+            <span class="tag">R / Data Analysis</span>
+            <span class="tag">Sensors</span>
+          </div>
         </article>
       </section>
     </main>
   </div>
 
   <script>
+    const root = document.documentElement;
+    const btn = document.getElementById('themeBtn');
+    btn.addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', dark ? '' : 'dark');
+      btn.textContent = dark ? 'Dark' : 'Light';
+    });
+
     const links = [...document.querySelectorAll('.toc a')];
     const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
     const onScroll = () => {
