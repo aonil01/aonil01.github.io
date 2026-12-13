@@ -6,42 +6,41 @@
   <title>Your Name — Engineering Portfolio</title>
   <style>
     :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --text: #181c20;
-      --muted: #5a6472;
-      --border: #dfe3ea;
-      --accent: #1d63b8;
-      --accent-soft: #eaf2fc;
-      --amber-bg: #fff5e5;
-      --amber-fg: #9a5200;
-      --green-bg: #e7f6ee;
-      --green-fg: #146c3e;
-      --shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-hover: #1f242c;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --border: #30363d;
+      --border-strong: #6e7681;
+      --pill-bg: #21262d;
+      --active-bg: #21262d;
+      --active-bar: #e6edf3;
+      --shadow: 0 1px 0 rgba(1, 4, 9, 0.6);
     }
-    [data-theme="dark"] {
-      --bg: #0f1216;
-      --surface: #171c22;
-      --text: #e7ecf2;
-      --muted: #9aa4b2;
-      --border: #28303b;
-      --accent: #5aa2ff;
-      --accent-soft: #1a283b;
-      --amber-bg: #2e2111;
-      --amber-fg: #f6b256;
-      --green-bg: #122b20;
-      --green-fg: #5cd394;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+
+    [data-theme="light"] {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f3f4f6;
+      --text: #1f2328;
+      --muted: #656d76;
+      --border: #d0d7de;
+      --border-strong: #57606a;
+      --pill-bg: #eaeef2;
+      --active-bg: #eaeef2;
+      --active-bar: #1f2328;
+      --shadow: 0 1px 0 rgba(31, 35, 40, 0.04);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
       color: var(--text);
       background: var(--bg);
-      line-height: 1.62;
+      line-height: 1.6;
     }
 
     .layout {
@@ -54,13 +53,12 @@
       align-items: start;
     }
 
-    /* Stationary left sidebar */
     .toc {
       position: sticky;
       top: 1.5rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 6px;
       box-shadow: var(--shadow);
       overflow: hidden;
     }
@@ -68,53 +66,62 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.7rem 0.9rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--muted);
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
     }
     .theme-btn {
-      background: transparent;
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 6px;
-      padding: 0.15rem 0.45rem;
+      padding: 0.18rem 0.5rem;
       font-size: 0.75rem;
+      font-weight: 500;
       cursor: pointer;
+    }
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
     }
     .toc a {
       display: block;
-      padding: 0.55rem 0.9rem;
+      padding: 0.52rem 0.9rem;
       color: var(--text);
       text-decoration: none;
       font-size: 0.9rem;
       border-left: 3px solid transparent;
       border-bottom: 1px solid var(--border);
-      transition: background 0.12s ease;
     }
     .toc a:last-child { border-bottom: none; }
-    .toc a:hover { background: var(--accent-soft); }
+    .toc a:hover { background: var(--surface-hover); }
     .toc a.active {
-      background: var(--accent-soft);
-      border-left-color: var(--accent);
-      color: var(--accent);
+      background: var(--active-bg);
+      border-left-color: var(--active-bar);
+      color: var(--text);
       font-weight: 600;
     }
     .toc a.sub {
-      padding-left: 1.5rem;
+      padding-left: 1.45rem;
       font-size: 0.85rem;
       color: var(--muted);
     }
-    .toc a.sub.active { color: var(--accent); }
+    .toc a.sub.active { color: var(--text); }
 
-    /* Header */
-    header { margin-bottom: 2rem; }
+    header {
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
     h1 {
-      margin: 0 0 0.35rem;
-      font-size: 2.05rem;
+      margin: 0 0 0.3rem;
+      font-size: 2rem;
+      font-weight: 600;
       letter-spacing: -0.02em;
     }
     .meta {
@@ -123,27 +130,28 @@
       font-size: 0.95rem;
     }
     .meta a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
     }
-    .meta a:hover { text-decoration: underline; }
+    .meta a:hover { text-decoration-color: var(--text); }
 
-    /* Sections & project cards */
-    section { margin-bottom: 2.5rem; }
+    section { margin-bottom: 2.25rem; }
     h2 {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      margin: 0 0 0.9rem;
+      margin: 0 0 0.85rem;
     }
     article {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.35rem 1.5rem;
-      margin-bottom: 1.25rem;
+      border-radius: 6px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1rem;
       box-shadow: var(--shadow);
       scroll-margin-top: 1.5rem;
     }
@@ -151,22 +159,33 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 0.5rem;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
-    h3 { margin: 0; font-size: 1.2rem; }
-    .badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.76rem;
-      padding: 0.18rem 0.55rem;
-      border-radius: 999px;
+    h3 {
+      margin: 0;
+      font-size: 1.15rem;
       font-weight: 600;
     }
-    .badge.wip { background: var(--amber-bg); color: var(--amber-fg); }
-    .badge.done { background: var(--green-bg); color: var(--green-fg); }
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--pill-bg);
+      color: var(--text);
+      font-weight: 500;
+    }
+    .badge.muted {
+      border-color: var(--border);
+      color: var(--muted);
+    }
 
-    article p { margin: 0.5rem 0; }
+    article p { margin: 0.45rem 0; }
+    article strong { color: var(--text); font-weight: 600; }
+
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -174,22 +193,23 @@
       margin-top: 0.9rem;
     }
     .tag {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.76rem;
+      font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
       color: var(--muted);
       background: var(--bg);
       border: 1px solid var(--border);
-      padding: 0.15rem 0.5rem;
-      border-radius: 5px;
+      padding: 0.12rem 0.5rem;
+      border-radius: 6px;
     }
 
     code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88em;
-      background: var(--bg);
+      font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      color: var(--text);
+      background: var(--pill-bg);
       border: 1px solid var(--border);
       padding: 0.1rem 0.35rem;
-      border-radius: 4px;
+      border-radius: 6px;
     }
 
     figure { margin: 1rem 0 0.25rem; }
@@ -200,10 +220,10 @@
       height: auto;
       display: block;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
     }
     figcaption {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       margin-top: 0.4rem;
     }
@@ -219,7 +239,7 @@
     <nav class="toc" aria-label="Contents">
       <div class="toc-head">
         <span>Contents</span>
-        <button class="theme-btn" id="themeBtn" type="button">Dark</button>
+        <button class="theme-btn" id="themeBtn" type="button">Light</button>
       </div>
       <a href="#in-progress" class="active">In Progress</a>
       <a href="#laptop-triage" class="sub">ASUS TUF No-POST Triage</a>
@@ -245,7 +265,7 @@
         <article id="laptop-triage">
           <div class="card-top">
             <h3>ASUS TUF Laptop No-POST Triage</h3>
-            <span class="badge wip">STAGE · FAULT ISOLATION</span>
+            <span class="badge">IN PROGRESS · TRIAGE</span>
           </div>
           <p><strong>Question:</strong> Where does startup stall when lights turn on, fans stay at 0 RPM, and the heatsink stays cold?</p>
           <p><strong>Eliminated:</strong> Slow memory training and idle fan curves (unchanged after 24 h powered on).</p>
@@ -270,7 +290,7 @@
         <article id="project-1">
           <div class="card-top">
             <h3>School Project 1</h3>
-            <span class="badge done">COMPLETED</span>
+            <span class="badge muted">COMPLETED</span>
           </div>
           <p><strong>Role:</strong> Team project — my part: specific subsystem or analysis.</p>
           <p><strong>Problem:</strong> One sentence on the goal and main constraint.</p>
@@ -284,7 +304,7 @@
         <article id="project-2">
           <div class="card-top">
             <h3>School Project 2</h3>
-            <span class="badge done">COMPLETED</span>
+            <span class="badge muted">COMPLETED</span>
           </div>
           <p><strong>Role:</strong> Solo — my part: full build and verification.</p>
           <p><strong>Problem:</strong> One sentence on what it had to do.</p>
@@ -302,9 +322,9 @@
     const root = document.documentElement;
     const btn = document.getElementById('themeBtn');
     btn.addEventListener('click', () => {
-      const dark = root.getAttribute('data-theme') === 'dark';
-      root.setAttribute('data-theme', dark ? '' : 'dark');
-      btn.textContent = dark ? 'Dark' : 'Light';
+      const light = root.getAttribute('data-theme') === 'light';
+      root.setAttribute('data-theme', light ? '' : 'light');
+      btn.textContent = light ? 'Light' : 'Dark';
     });
 
     const links = [...document.querySelectorAll('.toc a')];
@@ -312,11 +332,11 @@
     const onScroll = () => {
       let current = targets[0];
       for (const el of targets) {
-        if (el.getBoundingClientRect().top <= 120) current = el;
-      }
-      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+        if (el.getBoundingClientRect().top <= 120) current = el;}
+            links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
     };
     window.addEventListener('scroll', onScroll, { passive: true });
   </script>
 </body>
 </html>
+
